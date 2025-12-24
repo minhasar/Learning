@@ -1,0 +1,162 @@
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+X = [[500], [1000], [1500], [2000], [2500]]
+y = [150, 200, 250, 300, 350]
+
+model = LinearRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+y_pred
+#print(y_pred)
+
+accuracy = r2_score(y, y_pred)
+print("Model Accuracy :", accuracy) 
+
+new_house=[[3000]]
+
+predicted_price=model.predict(new_house)
+print(predicted_price)
+
+/######################################################################
+
+
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+X = [[1], [2], [3], [4], [5],[6], [7], [8]]
+y = [35, 40, 45, 50, 55,60,65,70]
+
+model = LinearRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+
+accuracy = r2_score(y, y_pred)
+print("Model Accuracy :", accuracy) 
+
+new_hours=[[9]]
+
+predicted_marks=model.predict(new_hours)
+print(predicted_marks)
+
+#############################################################
+
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+X = [[18], [22], [25], [28], [32], [38], [45], [50], [55], [60]]
+y = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+
+model = LogisticRegression()
+model.fit(X, y)
+
+y_pred = model.predict(X)
+print("Predictions:", y_pred)
+
+accuracy = accuracy_score(y, y_pred)
+print("Model Accuracy:", accuracy)
+
+new_age = [[60]]
+predicted_val = model.predict(new_age)
+print("Predicted Value:", predicted_val[0])
+ 
+print ("eligible" if predicted_val[0]==1 else "not Eligible")
+
+/##############################################################
+
+
+# ecample of pd and loan eligibility 
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+
+data = {"income":[15000,12000,25000,5000,300000,10000,22000,8000],
+        "credit_score":[720,650,800,550,760,600,700,500],
+        "loan_amount":[5000,40000,6000,25000,12000,30000,90000,200000],
+        "eligible":[1,1,1,0,1,0,1,0]
+       }
+
+data
+
+df=pd.DataFrame(data)
+df
+
+X=df[["income","credit_score","loan_amount"]]
+y= df["eligible"]
+
+X_train,X_test, y_train,y_test =train_test_split(X,y,test_size=0.25,random_state=42)
+
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Predictions:", y_pred)
+
+accuracy = accuracy_score(y_test, y_pred)
+print("Model Accuracy:", accuracy)
+
+new_income = 20000
+new_credit_score = 710
+new_load_amount = 70000 
+
+y_pred = model.predict([[new_income,new_credit_score,new_load_amount]])
+print("Predictions:", y_pred)
+
+print("Predicted Value:", y_pred[0])
+
+print ("eligible" if y_pred[0]==1 else "not Eligible")
+ 
+
+#####################################################
+
+# ecample of fraud check
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+
+data = {"Amount":[2000,150,800,100,9500,300],
+        "CountryRisk":[1,0,0,0,1,0],
+        "PreviousFraudHistory":[1,0,1,0,1,0],
+        "TransactiontimeNight":[1,0,1,1,1,0],
+        "Fraud":[1,0,1,0,1,0]
+       }
+
+data
+
+df=pd.DataFrame(data)
+df
+
+X=df[["Amount","CountryRisk","PreviousFraudHistory","TransactiontimeNight"]]
+y= df["Fraud"]
+
+X_train,X_test, y_train,y_test =train_test_split(X,y,test_size=0.25,random_state=42)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Predictions:", y_pred)
+
+accuracy = accuracy_score(y_test, y_pred)
+print("Model Accuracy:", accuracy)
+
+new_Amount =5000
+new_CountryRisk=1
+new_PreviousFraudHistory=0
+new_TransactiontimeNight=1
+
+y_pred = model.predict([[new_Amount,new_CountryRisk,new_PreviousFraudHistory,new_TransactiontimeNight]])
+print("Predictions:", y_pred)
+
+print("Predicted Value:", y_pred[0])
+
+print ("Fraud" if y_pred[0]==1 else "Not Fraud")
+ 
