@@ -5,7 +5,7 @@ class Calculator(tk.Tk):
     def __init__(self):
         super().__init__()
 
-        self.title("Python Calculator")
+        self.title("Calculator")
         self.geometry("360x520")
         self.resizable(False, False)
         self.configure(bg="#1e1e1e")
