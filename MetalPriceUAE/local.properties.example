@@ -1,0 +1,6 @@
+# Copy this file to local.properties and fill in your SDK path
+# sdk.dir=/path/to/Android/Sdk
+
+# GoldAPI Key - Get a free key from https://www.goldapi.io/
+# Add your key in app/build.gradle under buildConfigField "GOLD_API_KEY"
+# GOLD_API_KEY=your_key_here
