@@ -67,6 +67,17 @@ body {
   font-style: italic;
 }
 
+.demo-badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  background: #fef3c7;
+  border: 1px solid #d97706;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: #92400e;
+  white-space: nowrap;
+}
+
 /* ── Main Layout ── */
 .main {
   max-width: 900px;
