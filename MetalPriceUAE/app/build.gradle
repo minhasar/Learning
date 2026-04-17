@@ -17,7 +17,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // GoldAPI key - replace with your key from https://www.goldapi.io/
-        buildConfigField "String", "GOLD_API_KEY", "\"goldapi-demo\""
+        buildConfigField "String", "GOLD_API_KEY", "\"goldapi-6o4smo39vzog-io\""
     }
 
     buildTypes {
