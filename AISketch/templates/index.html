@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Sketch Generator</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 28 C6 24, 10 20, 14 16 C16 14, 18 11, 22 8" stroke="#1a1108" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M4 28 C8 26, 12 22, 16 18 C19 15, 21 12, 24 9" stroke="#1a1108" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <circle cx="24" cy="8" r="5" stroke="#1a1108" stroke-width="1.8" fill="none"/>
+            <path d="M21 8 C22 6, 24 5, 26 6" stroke="#1a1108" stroke-width="1" fill="none"/>
+          </svg>
+          <span>AI Sketch</span>
+        </div>
+        <p class="tagline">Describe anything — watch it come to life as a hand-drawn sketch</p>
+        {% if demo_mode %}
+        <span class="demo-badge">Demo mode — no API key</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="prompt-section">
+        <div class="prompt-box">
+          <textarea
+            id="prompt-input"
+            class="prompt-input"
+            placeholder="a cozy coffee shop on a rainy afternoon..."
+            rows="3"
+            maxlength="500"
+          ></textarea>
+          <div class="prompt-footer">
+            <span id="char-count" class="char-count">0 / 500</span>
+            <button id="generate-btn" class="generate-btn" disabled>
+              <span class="btn-text">Generate Sketch</span>
+              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="examples">
+          <span class="examples-label">Try:</span>
+          <button class="example-chip" data-prompt="a vintage bicycle leaning against a brick wall">vintage bicycle</button>
+          <button class="example-chip" data-prompt="a majestic oak tree in a field with rolling hills">oak tree</button>
+          <button class="example-chip" data-prompt="a steaming cup of coffee on a wooden table">coffee cup</button>
+          <button class="example-chip" data-prompt="a lighthouse on rocky cliffs during a storm">lighthouse</button>
+          <button class="example-chip" data-prompt="a cat sitting on a windowsill watching rain">cat at window</button>
+        </div>
+      </div>
+
+      <div class="canvas-section">
+        <div id="canvas-container" class="canvas-container">
+          <div id="placeholder" class="placeholder">
+            <div class="placeholder-sketch">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="120" fill="#faf8f3" rx="8"/>
+                <path d="M20 80 C25 75, 30 70, 40 65 C45 62, 50 60, 60 58 C65 57, 70 58, 75 60 C80 62, 85 65, 90 70 L90 90 L20 90 Z" stroke="#c8b898" stroke-width="1.5" fill="#e8ddc8" fill-opacity="0.3"/>
+                <circle cx="40" cy="45" r="15" stroke="#c8b898" stroke-width="1.5" fill="none"/>
+                <path d="M37 42 C38 40, 40 39, 42 40" stroke="#c8b898" stroke-width="1" fill="none"/>
+                <path d="M38 46 C39 47, 41 47, 42 46" stroke="#c8b898" stroke-width="1" fill="none"/>
+                <path d="M70 35 L85 55" stroke="#c8b898" stroke-width="1.5" fill="none"/>
+                <path d="M75 30 L90 50" stroke="#c8b898" stroke-width="1" fill="none" opacity="0.5"/>
+                <path d="M65 40 L80 60" stroke="#c8b898" stroke-width="1" fill="none" opacity="0.5"/>
+              </svg>
+            </div>
+            <p class="placeholder-text">Your sketch will appear here</p>
+            <p class="placeholder-sub">Enter a prompt above and click Generate</p>
+          </div>
+
+          <div id="loading" class="loading hidden">
+            <div class="loading-sketch">
+              <svg id="loading-svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <path class="loading-path" d="M30 10 C35 10, 45 15, 48 25 C51 35, 46 45, 38 50 C30 55, 20 52, 15 45 C10 38, 12 27, 18 20 C22 15, 27 10, 30 10 Z" stroke="#1a1108" stroke-width="2" fill="none" stroke-dasharray="120" stroke-dashoffset="120"/>
+              </svg>
+            </div>
+            <p class="loading-text">Sketching<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+            <p class="loading-sub" id="loading-sub">Warming up the pencils</p>
+          </div>
+
+          <div id="svg-display" class="svg-display hidden"></div>
+        </div>
+
+        <div id="toolbar" class="toolbar hidden">
+          <button id="copy-btn" class="tool-btn" title="Copy SVG">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy SVG
+          </button>
+          <button id="download-btn" class="tool-btn" title="Download SVG">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download
+          </button>
+          <div id="usage-info" class="usage-info hidden">
+            <span id="usage-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="gallery-section" class="gallery-section hidden">
+        <h2 class="gallery-title">Recent Sketches</h2>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
